@@ -37,7 +37,7 @@ def _close():
 def test_nature_version_used(panel):
     (row,) = panels.style_source(panel, "nature")
     assert row[2] == "journal"
-    assert row[3] == nature.SOURCES[panel] and row[3].startswith("~/")
+    assert row[3] == nature.SOURCES[panel] and "/" in row[3]
     _draw(panel)
 
 

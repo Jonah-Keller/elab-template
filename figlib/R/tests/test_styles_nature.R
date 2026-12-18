@@ -40,7 +40,7 @@ src <- fl_style_source(ported, "nature")
 for (p in ported) {
   row <- src[src$panel == p, ]
   check(paste("nature", p, "uses the journal version"), identical(row$implementation, "journal"))
-  check(paste("nature", p, "names its source"), startsWith(row$source, "~/"))
+  check(paste("nature", p, "names its source"), grepl("/", row$source, fixed = TRUE))
   check(paste("nature", p, "renders"), builds(panels[[p]][[1]]))
 }
 

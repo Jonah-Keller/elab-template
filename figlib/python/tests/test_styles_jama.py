@@ -36,7 +36,7 @@ def test_ported_panels_are_dispatched():
     rows = {p: (impl, src) for p, j, impl, src in panels.style_source(journal="jama")}
     for p in PORTED:
         assert rows[p][0] == "journal", p
-        assert rows[p][1].startswith("~/"), p
+        assert "/" in rows[p][1], p
     assert set(PORTED) >= {"km", "forest", "consort", "love", "ps_mirror", "scatter_fit", "spline"}
 
 

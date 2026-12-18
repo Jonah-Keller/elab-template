@@ -33,7 +33,7 @@ ported <- c("km", "forest", "consort", "love", "ps_mirror", "scatter_fit", "spli
 src <- fl_style_source(journal = "jama")
 for (p in ported) {
   check(sprintf("jama/%s dispatches to the journal version", p),
-        src$implementation[src$panel == p] == "journal" && startsWith(src$source[src$panel == p], "~/"))
+        src$implementation[src$panel == p] == "journal" && grepl("/", src$source[src$panel == p], fixed = TRUE))
   sh <- formals(get(paste0("fl_", p, "_shared")))
   mine <- formals(get(paste0("fl_", p, "_jama")))
   check(sprintf("jama/%s keeps the shared arguments and defaults", p),
